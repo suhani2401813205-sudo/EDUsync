@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignments</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<%- include('partials/header') %>
+
+<div class="container">
+
+    <h2>Assignments</h2>
+
+    <!-- Add Form -->
+    <form action="/assignments/add" method="POST" class="form">
+        <input type="text" name="title" placeholder="Title" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <input type="date" name="due_date" required>
+
+        <select name="priority">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+        <button type="submit">Add</button>
+    </form>
+
+    <!-- Table -->
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Subject</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Action</th>
+        </tr>
+
+        <% assignments.forEach(a => { %>
+            <tr>
+                <td><%= a.title %></td>
+                <td><%= a.subject %></td>
+                <td><%= a.due_date.toISOString().split('T')[0] %></td>
+                <td><%= a.status %></td>
+                <td><%= a.priority %></td>
+                <td>
+                    <a href="/assignments/delete/<%= a.id %>" class="delete">Delete</a>
+                </td>
+            </tr>
+        <% }) %>
+
+    </table>
+
+</div>
+
+<%- include('partials/footer') %>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quizzes</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<%- include('partials/header') %>
+
+<div class="container">
+
+    <h2>Quizzes</h2>
+
+    <!-- Add Form -->
+    <form action="/quizzes/add" method="POST" class="form">
+        <input type="text" name="subject" placeholder="Subject" required>
+        <input type="text" name="topic" placeholder="Topic" required>
+        <input type="date" name="due_date" required>
+        <input type="number" name="marks" placeholder="Marks">
+
+        <button type="submit">Add</button>
+    </form>
+
+    <!-- Table -->
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Topic</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Marks</th>
+            <th>Action</th>
+        </tr>
+
+        <% quizzes.forEach(q => { %>
+            <tr>
+                <td><%= q.subject %></td>
+                <td><%= q.topic %></td>
+                <td><%= q.due_date.toISOString().split('T')[0] %></td>
+                <td><%= q.status %></td>
+                <td><%= q.marks %></td>
+                <td>
+                    <a href="/quizzes/delete/<%= q.id %>" class="delete">Delete</a>
+                </td>
+            </tr>
+        <% }) %>
+
+    </table>
+
+</div>
+
+<%- include('partials/footer') %>
+
+</body>
+</html>

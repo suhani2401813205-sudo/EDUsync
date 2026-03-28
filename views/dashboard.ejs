@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>EDUsync Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<%- include('partials/header') %>
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Welcome to EDUsync</h1>
+        <p>Stay on top of your assignments and quizzes with ease. Track your due dates, priorities and performance in one place.</p>
+
+        <div class="buttons">
+            <a href="/assignments" class="btn">View Assignments</a>
+            <a href="/quizzes" class="btn secondary">View Quizzes</a>
+        </div>
+    </div>
+
+    <div class="hero-img">
+        <img src="/images/student.png" alt="student">
+    </div>
+</section>
+
+<!-- Summary Cards -->
+<div class="card red"><%= summary.dueToday %> Tasks Due Today</div>
+<div class="card orange"><%= summary.overdue %> Overdue Assignment</div>
+<div class="card blue"><%= summary.highPriority %> High Priority Tasks</div>
+<div class="card green"><%= summary.dueTomorrow %> Task Due Tomorrow</div>
+
+<!-- Stats -->
+<section class="stats">
+    <div class="stat-box">Total Tasks <h2>10</h2></div>
+    <div class="stat-box">Completed <h2>4</h2></div>
+    <div class="stat-box">Pending <h2>5</h2></div>
+    <div class="stat-box">Overdue <h2>1</h2></div>
+</section>
+
+<!-- Footer -->
+<%- include('partials/footer') %>
+
+
+</body>
+</html>

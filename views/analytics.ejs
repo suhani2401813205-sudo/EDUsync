@@ -1,0 +1,73 @@
+<div class="analytics-container">
+    <h2>Analytics Dashboard</h2>
+
+    <div class="charts">
+
+        <!-- Assignment Charts -->
+        <h3>Assignments</h3>
+        <div class="chart-box">
+            <h4>Task Status</h4>
+            <canvas id="assignmentPieChart"></canvas>
+        </div>
+        <div class="chart-box">
+            <h4>Subject Performance</h4>
+            <canvas id="assignmentBarChart"></canvas>
+        </div>
+
+        <!-- Quiz Charts -->
+        <h3>Quizzes</h3>
+        <div class="chart-box">
+            <h4>Task Status</h4>
+            <canvas id="quizPieChart"></canvas>
+        </div>
+        <div class="chart-box">
+            <h4>Subject Performance</h4>
+            <canvas id="quizBarChart"></canvas>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const assignmentStatus = <%- JSON.stringify(assignmentStatus) %>;
+    const assignmentSubjects = <%- JSON.stringify(assignmentSubjects) %>;
+    const quizStatus = <%- JSON.stringify(quizStatus) %>;
+    const quizSubjects = <%- JSON.stringify(quizSubjects) %>;
+
+    // Assignment Pie
+    new Chart(document.getElementById('assignmentPieChart'), {
+        type: 'pie',
+        data: {
+            labels: assignmentStatus.map(a => a.status),
+            datasets: [{ data: assignmentStatus.map(a => a.count), backgroundColor: ['#2f6fed', '#00c896', '#ff5b5b'] }]
+        }
+    });
+
+    // Assignment Bar
+    new Chart(document.getElementById('assignmentBarChart'), {
+        type: 'bar',
+        data: {
+            labels: assignmentSubjects.map(a => a.subject),
+            datasets: [{ label: 'Average Marks', data: assignmentSubjects.map(a => a.avgMarks), backgroundColor: '#2f6fed' }]
+        }
+    });
+
+    // Quiz Pie
+    new Chart(document.getElementById('quizPieChart'), {
+        type: 'pie',
+        data: {
+            labels: quizStatus.map(q => q.status),
+            datasets: [{ data: quizStatus.map(q => q.count), backgroundColor: ['#ff9f1c', '#2ec4b6', '#e71d36'] }]
+        }
+    });
+
+    // Quiz Bar
+    new Chart(document.getElementById('quizBarChart'), {
+        type: 'bar',
+        data: {
+            labels: quizSubjects.map(q => q.subject),
+            datasets: [{ label: 'Average Marks', data: quizSubjects.map(q => q.avgMarks), backgroundColor: '#2ec4b6' }]
+        }
+    });
+</script>
