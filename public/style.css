@@ -165,3 +165,29 @@ th, td {
     border-radius: 10px;
     flex: 1;
 }
+
+.edit {
+    background-color: #2f6fed;
+    color: white;
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-right: 5px;
+}
+
+.delete {
+    background-color: #ff5b5b;
+    color: white;
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.overdue-row {
+    background-color: #ffe5e5;
+}
+
+.overdue-row td {
+    color: #d10000;
+    font-weight: bold;
+}

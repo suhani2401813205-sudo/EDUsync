@@ -1,0 +1,25 @@
+<h2>Edit Assignment</h2>
+
+<form action="/assignments/edit/<%= assignment.id %>" method="POST">
+
+    <input type="text" name="title" value="<%= assignment.title %>" required>
+
+    <input type="text" name="subject" value="<%= assignment.subject %>" required>
+
+    <input type="date" name="due_date"
+        value="<%= new Date(assignment.due_date).toISOString().split('T')[0] %>" required>
+
+    <select name="status">
+        <option <%= assignment.status==='Pending'?'selected':'' %>>Pending</option>
+        <option <%= assignment.status==='Completed'?'selected':'' %>>Completed</option>
+        <option <%= assignment.status==='Overdue'?'selected':'' %>>Overdue</option>
+    </select>
+
+    <select name="priority">
+        <option <%= assignment.priority==='Low'?'selected':'' %>>Low</option>
+        <option <%= assignment.priority==='Medium'?'selected':'' %>>Medium</option>
+        <option <%= assignment.priority==='High'?'selected':'' %>>High</option>
+    </select>
+
+    <button type="submit">Update</button>
+</form>

@@ -3,7 +3,7 @@ const mysql = require('mysql2');
 const db = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: '9764',  // 👈 put your MySQL password
+    password: '9764',  //  put your MySQL password
     database: 'edusync'
 });
 

@@ -38,18 +38,38 @@
             <th>Action</th>
         </tr>
 
-        <% assignments.forEach(a => { %>
-            <tr>
-                <td><%= a.title %></td>
-                <td><%= a.subject %></td>
-                <td><%= a.due_date.toISOString().split('T')[0] %></td>
-                <td><%= a.status %></td>
-                <td><%= a.priority %></td>
-                <td>
-                    <a href="/assignments/delete/<%= a.id %>" class="delete">Delete</a>
-                </td>
-            </tr>
-        <% }) %>
+        <% assignments.forEach(a => { 
+    
+    let today = new Date();
+    today.setHours(0,0,0,0);
+
+    let due = new Date(a.due_date);
+    due.setHours(0,0,0,0);
+
+    let isOverdue = due < today && a.status !== 'Completed';
+
+%>
+<tr class="<%= isOverdue ? 'overdue-row' : '' %>">
+    <td><%= a.title %></td>
+    <td><%= a.subject %></td>
+    <td><%= new Date(a.due_date).toISOString().split('T')[0] %></td>
+
+    <td>
+        <% if (isOverdue) { %>
+            Overdue
+        <% } else { %>
+            <%= a.status %>
+        <% } %>
+    </td>
+
+    <td><%= a.priority %></td>
+
+    <td>
+        <a href="/assignments/edit/<%= a.id %>" class="edit">Edit</a>
+        <a href="/assignments/delete/<%= a.id %>" class="delete">Delete</a>
+    </td>
+</tr>
+<% }) %>
 
     </table>
 

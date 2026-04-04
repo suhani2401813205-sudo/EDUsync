@@ -1,23 +1,20 @@
-// Dashboard Controller
+const Dashboard = require('../models/dashboardModel');
 
-exports.getDashboard = (req, res) => {
+exports.getDashboard = async (req, res) => {
+    try {
+        const [summaryRows] = await Dashboard.getSummary();
+        const [statsRows] = await Dashboard.getStats(); // ✅ ADD THIS
 
-    const stats = {
-        total: 10,
-        completed: 4,
-        pending: 5,
-        overdue: 1
-    };
+        const summary = summaryRows[0];
+        const stats = statsRows[0];
 
-    const summary = {
-        dueToday: 2,
-        overdue: 1,
-        highPriority: 2,
-        dueTomorrow: 1
-    };
+        res.render('dashboard', {
+            summary,
+            stats   // ✅ SEND stats
+        });
 
-    res.render('dashboard', {
-        stats,
-        summary
-    });
+    } catch (err) {
+        console.error(err);
+        res.send("Error loading dashboard");
+    }
 };

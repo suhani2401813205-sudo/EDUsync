@@ -33,14 +33,34 @@
             <th>Action</th>
         </tr>
 
-        <% quizzes.forEach(q => { %>
-            <tr>
+        <% quizzes.forEach(q => { 
+        
+            let today = new Date();
+            today.setHours(0,0,0,0);
+
+            let due = new Date(q.due_date);
+            due.setHours(0,0,0,0);
+
+            let isOverdue = due < today && q.status !== 'Completed';
+        
+        %>
+            <tr class="<%= isOverdue ? 'overdue-row' : '' %>">
                 <td><%= q.subject %></td>
                 <td><%= q.topic %></td>
-                <td><%= q.due_date.toISOString().split('T')[0] %></td>
-                <td><%= q.status %></td>
-                <td><%= q.marks %></td>
+                <td><%= new Date(q.due_date).toISOString().split('T')[0] %></td>
+
                 <td>
+                    <% if (isOverdue) { %>
+                        Overdue
+                    <% } else { %>
+                        <%= q.status %>
+                    <% } %>
+                </td>
+
+                <td><%= q.marks %></td>
+
+                <td>
+                    <a href="/quizzes/edit/<%= q.id %>" class="edit">Edit</a>
                     <a href="/quizzes/delete/<%= q.id %>" class="delete">Delete</a>
                 </td>
             </tr>
